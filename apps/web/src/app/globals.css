@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --color-marca-50: #eef4fb;
+  --color-marca-100: #d7e5f5;
+  --color-marca-600: #1f4e86;
+  --color-marca-700: #1b3d66;
+  --color-marca-900: #12263f;
+}
+
+body {
+  background: #f5f7fa;
+  color: #0f172a;
+}
+
+@keyframes cursor-pisca {
+  50% { opacity: 0; }
+}
+.cursor-ia::after {
+  content: "▍";
+  margin-left: 1px;
+  color: #1f4e86;
+  animation: cursor-pisca 1s steps(1) infinite;
+}
