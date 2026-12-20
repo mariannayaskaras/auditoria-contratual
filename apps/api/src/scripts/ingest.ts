@@ -22,7 +22,10 @@ const USUARIOS = [
 async function main() {
   const app = await NestFactory.createApplicationContext(AppModule, { logger: ['warn', 'error'] });
   const db = app.get(DatabaseService);
-  const hash = await bcrypt.hash(process.env.DEMO_PASSWORD ?? 'demo123', 10);
+  // A senha dos usuários de demo vem do ambiente e nunca é versionada.
+  const senhaDemo = process.env.DEMO_PASSWORD;
+  if (!senhaDemo || senhaDemo.length < 8) throw new Error('Defina DEMO_PASSWORD (mínimo 8 caracteres) no .env antes da ingestão.');
+  const hash = await bcrypt.hash(senhaDemo, 10);
   for (const u of USUARIOS) {
     await db.query(
       `insert into auditoria.usuario (email, nome, senha_hash, papel, regionais) values ($1,$2,$3,$4,$5)

@@ -28,13 +28,6 @@ export class AuthController {
     return { token, usuario };
   }
 
-  /** Usuários de demonstração (apenas e-mail/papel, sem senha) para a tela de login. */
-  @Publico()
-  @Get('demo-users')
-  async demo() {
-    return this.db.query('select email, nome, papel, regionais from auditoria.usuario order by papel, email');
-  }
-
   @Get('me')
   me(@Usuario() usuario: UsuarioAutenticado) {
     return usuario;

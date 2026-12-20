@@ -68,16 +68,11 @@ Testes do motor determinístico (40 casos):
 cd apps/api && npm test
 ```
 
-## Usuários de demonstração (senha `demo123`)
+## Usuários e acesso
 
-> Credenciais **de demonstração**, expostas de propósito para facilitar a avaliação: os usuários e os dados do seed são fictícios. Os segredos reais (senha do banco, `JWT_SECRET`) ficam só em variáveis de ambiente e nunca são versionados. Em produção, o login seria corporativo (OIDC) e esta tela de seleção não existiria.
+A ingestão cria quatro perfis para exercitar o RBAC: um ADMIN, dois AUDITORES de Regionais diferentes e um LEITOR. A senha vem da variável `DEMO_PASSWORD` do `apps/api/.env` e nunca é versionada.
 
-| E-mail | Papel | Regionais |
-|---|---|---|
-| admin@demo.com | ADMIN | SUL, SUDESTE, NORDESTE |
-| ana.sul@demo.com | AUDITOR | SUL |
-| bruno.sudeste@demo.com | AUDITOR | SUDESTE |
-| carla.leitora@demo.com | LEITOR (sem decisão) | SUL |
+As credenciais da demo online são enviadas separadamente, junto com a entrega.
 
 ## API (todas exigem `Authorization: Bearer`, exceto login/health)
 
