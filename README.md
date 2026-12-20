@@ -6,6 +6,8 @@ aditivos de LPU, prorrogações, suspensões, encerramento antecipado e estornos
 - **apps/api**: BFF em NestJS 11. Expõe exceções, linha do tempo, decisões, o assistente `/contracts/:id/ask` e RBAC com isolamento por Regional.
 - **apps/web**: Cockpit em Next.js 16 (App Router). Tem timeline com a versão vigente na competência, workspace lado a lado e minuta da IA em streaming.
 - **db/**: migrations SQL com as 5 tabelas de origem (somente leitura), o schema de domínio `auditoria` e as permissões de menor privilégio, mais o seed com 6 contratos cobrindo todos os cenários.
+**Demo:** https://auditoria-contratual.vercel.app · **API:** https://auditoria-contratual-api.vercel.app (Vercel, região gru1; banco no Supabase sa-east-1)
+
 - Decisões de arquitetura estão em [DECISIONS.md](DECISIONS.md) e os prompts em [PROMPTS.md](PROMPTS.md).
 
 ## Arquitetura
