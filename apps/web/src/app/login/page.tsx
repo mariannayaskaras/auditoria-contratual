@@ -16,7 +16,7 @@ export default function Login() {
   const { entrar, usuario } = useSessao();
   const router = useRouter();
   const [email, setEmail] = useState(DEMO[0].email);
-  const [senha, setSenha] = useState("demo123");
+  const [senha, setSenha] = useState("");
   const [erro, setErro] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
 
@@ -70,7 +70,7 @@ export default function Login() {
           </fieldset>
           <label className="block text-sm">
             <span className="text-xs font-medium text-slate-500">Senha</span>
-            <input type="password" value={senha} onChange={(e) => setSenha(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+            <input type="password" required autoComplete="current-password" placeholder="Digite a senha" value={senha} onChange={(e) => setSenha(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
           </label>
           {erro && <Aviso tom="erro">{erro}</Aviso>}
           <Botao type="submit" disabled={enviando} className="w-full">{enviando ? "Entrando…" : "Entrar"}</Botao>
