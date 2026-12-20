@@ -70,6 +70,8 @@ cd apps/api && npm test
 
 ## Usuários de demonstração (senha `demo123`)
 
+> Credenciais **de demonstração**, expostas de propósito para facilitar a avaliação: os usuários e os dados do seed são fictícios. Os segredos reais (senha do banco, `JWT_SECRET`) ficam só em variáveis de ambiente e nunca são versionados. Em produção, o login seria corporativo (OIDC) e esta tela de seleção não existiria.
+
 | E-mail | Papel | Regionais |
 |---|---|---|
 | admin@demo.com | ADMIN | SUL, SUDESTE, NORDESTE |

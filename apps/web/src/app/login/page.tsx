@@ -50,7 +50,7 @@ export default function Login() {
           </p>
           <ul className="mt-6 space-y-2 text-sm text-white/80">
             <li>• Cálculos 100% determinísticos</li>
-            <li>• IA apenas para redação, sempre com revisão humana</li>
+            <li>• IA para extração e redação, sempre com revisão humana</li>
             <li>• Isolamento estrito entre Regionais</li>
           </ul>
         </div>
