@@ -1,13 +1,13 @@
 # Auditoria Contratual — Trilha B (Full Stack Pleno)
 
+**Demo:** https://auditoria-contratual.vercel.app · **API:** https://auditoria-contratual-api.vercel.app (Vercel, região gru1; banco no Supabase sa-east-1)
+
 Cockpit de auditoria que cruza **medições de campo** e **faturas SAP** com contratos que mudam no tempo:
 aditivos de LPU, prorrogações, suspensões, encerramento antecipado e estornos retroativos.
 
 - **apps/api**: BFF em NestJS 11. Expõe exceções, linha do tempo, decisões, o assistente `/contracts/:id/ask` e RBAC com isolamento por Regional.
 - **apps/web**: Cockpit em Next.js 16 (App Router). Tem timeline com a versão vigente na competência, workspace lado a lado e minuta da IA em streaming.
 - **db/**: migrations SQL com as 5 tabelas de origem (somente leitura), o schema de domínio `auditoria` e as permissões de menor privilégio, mais o seed com 6 contratos cobrindo todos os cenários.
-**Demo:** https://auditoria-contratual.vercel.app · **API:** https://auditoria-contratual-api.vercel.app (Vercel, região gru1; banco no Supabase sa-east-1)
-
 - Decisões de arquitetura estão em [DECISIONS.md](DECISIONS.md) e os prompts em [PROMPTS.md](PROMPTS.md).
 
 ## Arquitetura
@@ -37,6 +37,8 @@ createdb auditoria
 ```bash
 cp apps/api/.env.example apps/api/.env && cp apps/web/.env.example apps/web/.env.local
 ```
+
+   Em `apps/api/.env`, defina `DEMO_PASSWORD` (mínimo 8 caracteres): é a senha dos usuários criados no passo 4.
 
 3. Instale as dependências:
 
@@ -111,7 +113,7 @@ Recurso fora da Regional do usuário devolve **404**, não 403, para não revela
 
 **API:**
 
-- `DATABASE_URL`, `DATABASE_SSL`, `JWT_SECRET`, `CORS_ORIGINS`
+- `DATABASE_URL`, `DATABASE_SSL`, `JWT_SECRET`, `CORS_ORIGINS`, `DEMO_PASSWORD`
 - `AI_PROVIDER` (`mock` | `gemini` | `vertex`), `GEMINI_API_KEY`, `GEMINI_MODEL`
 - `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`
 - `AI_MOCK_LATENCY_MS`, `AI_TIMEOUT_MS`
